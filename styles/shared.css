@@ -1,0 +1,484 @@
+/* ─── StyleClone — Shared Design Tokens ─────────────────────────────── */
+/* Used across popup, side panel, and extension pages.                   */
+
+:root {
+  /* Colors — Deep purple/indigo dark theme */
+  --sc-bg-primary: #0c0a14;
+  --sc-bg-secondary: #13111d;
+  --sc-bg-tertiary: #1a1726;
+  --sc-bg-elevated: #211d30;
+  --sc-bg-hover: #2a2540;
+  --sc-bg-active: #332d4d;
+  --sc-bg-glass: rgba(19, 17, 29, 0.75);
+
+  --sc-border-primary: rgba(99, 102, 241, 0.15);
+  --sc-border-secondary: rgba(255, 255, 255, 0.06);
+  --sc-border-hover: rgba(99, 102, 241, 0.35);
+
+  --sc-text-primary: #f1f0f5;
+  --sc-text-secondary: #a3a0b5;
+  --sc-text-tertiary: #6b6880;
+  --sc-text-accent: #a78bfa;
+
+  --sc-accent-primary: #6366f1;
+  --sc-accent-secondary: #8b5cf6;
+  --sc-accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+  --sc-accent-glow: rgba(99, 102, 241, 0.25);
+
+  --sc-success: #10b981;
+  --sc-warning: #f59e0b;
+  --sc-error: #ef4444;
+  --sc-info: #3b82f6;
+
+  /* Typography */
+  --sc-font-sans: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sc-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+
+  --sc-text-xs: 10px;
+  --sc-text-sm: 11px;
+  --sc-text-base: 12px;
+  --sc-text-md: 13px;
+  --sc-text-lg: 14px;
+  --sc-text-xl: 16px;
+  --sc-text-2xl: 18px;
+  --sc-text-3xl: 22px;
+
+  /* Spacing */
+  --sc-space-1: 4px;
+  --sc-space-2: 8px;
+  --sc-space-3: 12px;
+  --sc-space-4: 16px;
+  --sc-space-5: 20px;
+  --sc-space-6: 24px;
+  --sc-space-8: 32px;
+  --sc-space-10: 40px;
+
+  /* Radius */
+  --sc-radius-sm: 6px;
+  --sc-radius-md: 8px;
+  --sc-radius-lg: 12px;
+  --sc-radius-xl: 16px;
+  --sc-radius-full: 999px;
+
+  /* Shadows */
+  --sc-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --sc-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --sc-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --sc-shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+
+  /* Transitions */
+  --sc-transition-fast: 0.12s ease;
+  --sc-transition-normal: 0.2s ease;
+  --sc-transition-slow: 0.35s ease;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-base);
+  color: var(--sc-text-primary);
+  background: var(--sc-bg-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-bg-hover);
+  border-radius: var(--sc-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-accent-primary);
+}
+
+/* ─── Typography Classes ────────────────────────────────────────────── */
+
+.sc-heading-1 {
+  font-size: var(--sc-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.sc-heading-2 {
+  font-size: var(--sc-text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.sc-heading-3 {
+  font-size: var(--sc-text-xl);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sc-label {
+  font-size: var(--sc-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sc-text-tertiary);
+}
+
+.sc-mono {
+  font-family: var(--sc-font-mono);
+  font-size: var(--sc-text-sm);
+}
+
+/* ─── Button Styles ─────────────────────────────────────────────────── */
+
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sc-space-2);
+  padding: var(--sc-space-2) var(--sc-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--sc-radius-md);
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--sc-transition-normal);
+  white-space: nowrap;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--sc-transition-fast);
+}
+
+.sc-btn:hover::before {
+  opacity: 1;
+}
+
+.sc-btn:active {
+  transform: scale(0.97);
+}
+
+.sc-btn-primary {
+  background: var(--sc-accent-gradient);
+  color: white;
+  border: none;
+  box-shadow: var(--sc-shadow-glow);
+}
+
+.sc-btn-primary:hover {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.35);
+}
+
+.sc-btn-primary::before {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sc-btn-secondary {
+  background: var(--sc-bg-tertiary);
+  color: var(--sc-text-primary);
+  border-color: var(--sc-border-primary);
+}
+
+.sc-btn-secondary:hover {
+  background: var(--sc-bg-hover);
+  border-color: var(--sc-border-hover);
+}
+
+.sc-btn-ghost {
+  background: transparent;
+  color: var(--sc-text-secondary);
+  border: none;
+}
+
+.sc-btn-ghost:hover {
+  background: var(--sc-bg-hover);
+  color: var(--sc-text-primary);
+}
+
+.sc-btn-sm {
+  padding: var(--sc-space-1) var(--sc-space-2);
+  font-size: var(--sc-text-xs);
+  border-radius: var(--sc-radius-sm);
+}
+
+.sc-btn-lg {
+  padding: var(--sc-space-3) var(--sc-space-6);
+  font-size: var(--sc-text-md);
+  border-radius: var(--sc-radius-lg);
+}
+
+.sc-btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--sc-radius-md);
+}
+
+/* ─── Badge ─────────────────────────────────────────────────────────── */
+
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--sc-radius-full);
+  font-size: var(--sc-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sc-badge-accent {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--sc-accent-primary);
+}
+
+.sc-badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--sc-success);
+}
+
+.sc-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--sc-warning);
+}
+
+.sc-badge-error {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--sc-error);
+}
+
+/* ─── Card ──────────────────────────────────────────────────────────── */
+
+.sc-card {
+  background: var(--sc-bg-secondary);
+  border: 1px solid var(--sc-border-secondary);
+  border-radius: var(--sc-radius-lg);
+  padding: var(--sc-space-4);
+  transition: all var(--sc-transition-normal);
+}
+
+.sc-card:hover {
+  border-color: var(--sc-border-hover);
+}
+
+.sc-card-glass {
+  background: var(--sc-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--sc-border-primary);
+  border-radius: var(--sc-radius-lg);
+  padding: var(--sc-space-4);
+}
+
+/* ─── Input ─────────────────────────────────────────────────────────── */
+
+.sc-input {
+  width: 100%;
+  padding: var(--sc-space-2) var(--sc-space-3);
+  background: var(--sc-bg-tertiary);
+  border: 1px solid var(--sc-border-secondary);
+  border-radius: var(--sc-radius-md);
+  color: var(--sc-text-primary);
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-sm);
+  outline: none;
+  transition: border-color var(--sc-transition-normal);
+}
+
+.sc-input:focus {
+  border-color: var(--sc-accent-primary);
+  box-shadow: 0 0 0 2px var(--sc-accent-glow);
+}
+
+.sc-input::placeholder {
+  color: var(--sc-text-tertiary);
+}
+
+/* ─── Divider ───────────────────────────────────────────────────────── */
+
+.sc-divider {
+  height: 1px;
+  background: var(--sc-border-secondary);
+  border: none;
+  margin: var(--sc-space-4) 0;
+}
+
+/* ─── Loading Skeleton ──────────────────────────────────────────────── */
+
+.sc-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--sc-bg-tertiary) 25%,
+    var(--sc-bg-hover) 50%,
+    var(--sc-bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: sc-shimmer 1.5s infinite;
+  border-radius: var(--sc-radius-sm);
+}
+
+@keyframes sc-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Animations ────────────────────────────────────────────────────── */
+
+@keyframes sc-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sc-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sc-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sc-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+  50% { box-shadow: 0 0 20px 4px rgba(99, 102, 241, 0.3); }
+}
+
+.sc-animate-fade-in {
+  animation: sc-fade-in 0.3s ease forwards;
+}
+
+.sc-animate-scale-in {
+  animation: sc-scale-in 0.2s ease forwards;
+}
+
+.sc-animate-slide-up {
+  animation: sc-slide-up 0.35s ease forwards;
+}
+
+/* ─── Color Swatch ──────────────────────────────────────────────────── */
+
+.sc-color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sc-radius-sm);
+  border: 2px solid var(--sc-border-secondary);
+  cursor: pointer;
+  transition: all var(--sc-transition-fast);
+  position: relative;
+}
+
+.sc-color-swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--sc-border-hover);
+  box-shadow: var(--sc-shadow-sm);
+}
+
+.sc-color-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='4' height='4' fill='%23ccc'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23ccc'/%3E%3C/svg%3E") repeat;
+  z-index: -1;
+}
+
+/* ─── Tooltip ───────────────────────────────────────────────────────── */
+
+.sc-tooltip-wrap {
+  position: relative;
+}
+
+.sc-tooltip-wrap::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  background: var(--sc-bg-elevated);
+  color: var(--sc-text-primary);
+  font-size: var(--sc-text-xs);
+  border-radius: var(--sc-radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sc-transition-fast);
+  border: 1px solid var(--sc-border-secondary);
+  box-shadow: var(--sc-shadow-sm);
+  z-index: 100;
+}
+
+.sc-tooltip-wrap:hover::after {
+  opacity: 1;
+}
+
+/* ─── Tabs ──────────────────────────────────────────────────────────── */
+
+.sc-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--sc-bg-tertiary);
+  border-radius: var(--sc-radius-md);
+  padding: 2px;
+}
+
+.sc-tab {
+  flex: 1;
+  padding: var(--sc-space-2) var(--sc-space-3);
+  border: none;
+  background: transparent;
+  color: var(--sc-text-secondary);
+  font-family: var(--sc-font-sans);
+  font-size: var(--sc-text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--sc-radius-sm);
+  transition: all var(--sc-transition-normal);
+  text-align: center;
+}
+
+.sc-tab:hover {
+  color: var(--sc-text-primary);
+  background: var(--sc-bg-hover);
+}
+
+.sc-tab.active {
+  background: var(--sc-accent-primary);
+  color: white;
+  box-shadow: var(--sc-shadow-sm);
+}
+
+/* ─── Copy Button Animation ─────────────────────────────────────────── */
+
+.sc-copy-success {
+  color: var(--sc-success) !important;
+}
+
+.sc-copy-success::after {
+  content: '✓ Copied!';
+}

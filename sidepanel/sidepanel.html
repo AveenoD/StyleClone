@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleClone — Theme Editor</title>
+  <link rel="stylesheet" href="../styles/shared.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel-container">
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="panel-header">
+      <div class="panel-header-left">
+        <div class="panel-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="spLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="100%" style="stop-color:#a855f7"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="9" height="9" rx="2" fill="url(#spLogoGrad)" opacity="0.9"/>
+            <rect x="13" y="2" width="9" height="9" rx="2" fill="url(#spLogoGrad)" opacity="0.6"/>
+            <rect x="2" y="13" width="9" height="9" rx="2" fill="url(#spLogoGrad)" opacity="0.6"/>
+            <rect x="13" y="13" width="9" height="9" rx="2" fill="url(#spLogoGrad)" opacity="0.3"/>
+          </svg>
+          <span class="panel-title">StyleClone</span>
+        </div>
+      </div>
+      <div class="panel-header-right">
+        <button id="captureBtn" class="sc-btn sc-btn-primary sc-btn-sm" title="Capture page theme">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4.5A2.5 2.5 0 014.5 2H6V3.5H4.5A1 1 0 003.5 4.5V6H2V4.5zM10 2h1.5A2.5 2.5 0 0114 4.5V6h-1.5V4.5a1 1 0 00-1-1H10V2zM2 10v1.5A2.5 2.5 0 004.5 14H6v-1.5H4.5a1 1 0 01-1-1V10H2zM12.5 10v1.5a1 1 0 01-1 1H10V14h1.5a2.5 2.5 0 002.5-2.5V10h-1.5z" fill="currentColor"/>
+          </svg>
+          Capture
+        </button>
+        <button id="inspectBtn" class="sc-btn sc-btn-ghost sc-btn-icon" title="Toggle inspector">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 1l5.5 12L8 8l5-1.5L1 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Page Info ──────────────────────────────────────────── -->
+    <div id="pageInfo" class="page-info hidden">
+      <img id="pageFavicon" class="page-favicon" src="" alt="">
+      <div class="page-details">
+        <span class="page-title" id="pageTitle">—</span>
+        <span class="page-url" id="pageUrl">—</span>
+      </div>
+      <div class="page-stats">
+        <span class="page-stat" id="extractionTime">—</span>
+      </div>
+    </div>
+
+    <!-- ── Tabs ───────────────────────────────────────────────── -->
+    <div class="sc-tabs" id="mainTabs">
+      <button class="sc-tab active" data-tab="colors">Colors</button>
+      <button class="sc-tab" data-tab="fonts">Fonts</button>
+      <button class="sc-tab" data-tab="layout">Layout</button>
+      <button class="sc-tab" data-tab="spacing">Spacing</button>
+      <button class="sc-tab" data-tab="variables">Vars</button>
+      <button class="sc-tab" data-tab="screenshot">Screen</button>
+      <button class="sc-tab" data-tab="export">Export</button>
+    </div>
+
+    <!-- ── Tab Content ────────────────────────────────────────── -->
+    <div class="tab-content">
+
+      <!-- ═══ Colors Tab ═══════════════════════════════════════ -->
+      <div class="tab-panel active" id="tab-colors">
+        <div id="colorsEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="16" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="20" cy="12" r="4" fill="var(--sc-accent-primary)" opacity="0.5"/>
+            <circle cx="13" cy="25" r="4" fill="var(--sc-accent-secondary)" opacity="0.5"/>
+            <circle cx="27" cy="25" r="4" fill="#a855f7" opacity="0.5"/>
+          </svg>
+          <p>Capture a page to see its color palette</p>
+        </div>
+
+        <div id="colorsContent" class="hidden">
+          <!-- Color Categories -->
+          <div class="section">
+            <h3 class="section-title">
+              <span>Color Palette</span>
+              <span class="section-count" id="colorCount">0</span>
+            </h3>
+
+            <div class="color-category" id="bgColors">
+              <span class="sc-label">Backgrounds</span>
+              <div class="color-swatches"></div>
+            </div>
+
+            <div class="color-category" id="textColors">
+              <span class="sc-label">Text</span>
+              <div class="color-swatches"></div>
+            </div>
+
+            <div class="color-category" id="accentColors">
+              <span class="sc-label">Accents</span>
+              <div class="color-swatches"></div>
+            </div>
+
+            <div class="color-category" id="borderColors">
+              <span class="sc-label">Borders</span>
+              <div class="color-swatches"></div>
+            </div>
+
+            <div class="color-category" id="allColors">
+              <span class="sc-label">All Colors</span>
+              <div class="color-swatches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Fonts Tab ════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-fonts">
+        <div id="fontsEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M8 32h24M14 8h12M17 8v24M23 8v24" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p>Capture a page to see its typography</p>
+        </div>
+
+        <div id="fontsContent" class="hidden">
+          <div class="section" id="customFontsSection">
+            <h3 class="section-title">
+              <span>Web Fonts</span>
+              <span class="sc-badge sc-badge-accent" id="customFontCount">0</span>
+            </h3>
+            <div class="font-list" id="customFontList"></div>
+          </div>
+
+          <div class="section" id="systemFontsSection">
+            <h3 class="section-title">
+              <span>System Fonts</span>
+              <span class="sc-badge sc-badge-accent" id="systemFontCount">0</span>
+            </h3>
+            <div class="font-list" id="systemFontList"></div>
+          </div>
+
+          <div class="section" id="googleFontsSection">
+            <h3 class="section-title">
+              <span>Google Fonts</span>
+            </h3>
+            <div id="googleFontsList" class="google-fonts-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Layout Tab ═══════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-layout">
+        <div id="layoutEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="4" width="14" height="8" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+            <rect x="22" y="4" width="14" height="14" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+            <rect x="4" y="16" width="14" height="20" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+            <rect x="22" y="22" width="14" height="14" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+          </svg>
+          <p>Capture a page to see its layout structure</p>
+        </div>
+
+        <div id="layoutContent" class="hidden">
+          <!-- Layout Summary -->
+          <div class="section">
+            <h3 class="section-title">Layout Summary</h3>
+            <div class="layout-summary" id="layoutSummary"></div>
+          </div>
+
+          <!-- DOM Tree -->
+          <div class="section">
+            <h3 class="section-title">
+              <span>DOM Structure</span>
+              <button id="expandAllBtn" class="sc-btn sc-btn-ghost sc-btn-sm">Expand All</button>
+            </h3>
+            <div class="dom-tree" id="domTree"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Spacing Tab ═════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-spacing">
+        <div id="spacingEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="10" y="10" width="20" height="20" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line x1="4" y1="20" x2="10" y2="20" stroke="var(--sc-accent-primary)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="30" y1="20" x2="36" y2="20" stroke="var(--sc-accent-primary)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="20" y1="4" x2="20" y2="10" stroke="var(--sc-accent-primary)" stroke-width="1.5" opacity="0.5"/>
+            <line x1="20" y1="30" x2="20" y2="36" stroke="var(--sc-accent-primary)" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+          <p>Capture a page to see its spacing scale</p>
+        </div>
+
+        <div id="spacingContent" class="hidden">
+          <div class="section">
+            <h3 class="section-title">Spacing Scale</h3>
+            <div class="spacing-scale" id="spacingScale"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Variables Tab ════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-variables">
+        <div id="variablesEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M10 10l10 20M30 10l-10 20" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4" y1="20" x2="14" y2="20" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="26" y1="20" x2="36" y2="20" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p>Capture a page to see its CSS variables</p>
+        </div>
+
+        <div id="variablesContent" class="hidden">
+          <div class="section">
+            <div class="variables-search">
+              <input type="text" id="variableSearch" class="sc-input" placeholder="Search variables...">
+            </div>
+            <h3 class="section-title">
+              <span>CSS Custom Properties</span>
+              <span class="section-count" id="variableCount">0</span>
+            </h3>
+            <div class="variables-list" id="variablesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Screenshot Tab ══════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-screenshot">
+        <div id="screenshotEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="8" y="6" width="24" height="28" rx="2" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+            <circle cx="20" cy="14" r="4" stroke="var(--sc-text-tertiary)" stroke-width="1.5"/>
+            <path d="M10 28l6-6 4 4 6-8 6 10" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p>Take a full-page screenshot of this website</p>
+          <button id="manualCaptureScreenshotBtn" class="sc-btn sc-btn-primary" style="margin-top: 16px;">Capture Full Page Screenshot</button>
+        </div>
+
+        <div id="screenshotContent" class="hidden">
+          <div class="section">
+            <h3 class="section-title">Full Page Screenshot</h3>
+            <div class="export-actions">
+              <button id="downloadScreenshotBtn" class="sc-btn sc-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1v7M3.5 6L6 8.5 8.5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 9.5v1h10v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                Download Image
+              </button>
+            </div>
+            <div class="screenshot-preview-container" style="margin-top: 16px; border: 1px solid var(--sc-border); border-radius: 8px; overflow: hidden; background: var(--sc-bg-secondary);">
+              <img id="screenshotPreview" src="" alt="Full Page Screenshot" style="width: 100%; display: block;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Export Tab ═══════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-export">
+        <div id="exportEmpty" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M20 8v16M14 18l6 6 6-6" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 28v4h24v-4" stroke="var(--sc-text-tertiary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p>Capture a page to export its theme</p>
+        </div>
+
+        <div id="exportContent" class="hidden">
+          <div class="section">
+            <h3 class="section-title">Export Format</h3>
+            <div class="export-options">
+              <button class="export-option active" data-format="css-vars">
+                <span class="export-option-icon">:root</span>
+                <span class="export-option-label">CSS Variables</span>
+              </button>
+              <button class="export-option" data-format="full-css">
+                <span class="export-option-icon">{}</span>
+                <span class="export-option-label">Full CSS</span>
+              </button>
+              <button class="export-option" data-format="html-css">
+                <span class="export-option-icon">&lt;/&gt;</span>
+                <span class="export-option-label">HTML + CSS</span>
+              </button>
+              <button class="export-option" data-format="json">
+                <span class="export-option-icon">{ }</span>
+                <span class="export-option-label">JSON Tokens</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="export-actions">
+              <button id="copyExportBtn" class="sc-btn sc-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M8.5 3.5V2a1 1 0 00-1-1H2a1 1 0 00-1 1v5.5a1 1 0 001 1h1.5" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                Copy to Clipboard
+              </button>
+              <button id="downloadExportBtn" class="sc-btn sc-btn-secondary">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1v7M3.5 6L6 8.5 8.5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 9.5v1h10v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                Download File
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title">Preview</h3>
+            <div class="export-preview">
+              <pre><code id="exportCode">Select a format above to preview the export.</code></pre>
+            </div>
+          </div>
+
+          <!-- Save Theme -->
+          <div class="section">
+            <hr class="sc-divider">
+            <h3 class="section-title">Save Theme</h3>
+            <div class="save-theme-row">
+              <input type="text" id="themeNameInput" class="sc-input" placeholder="Theme name...">
+              <button id="saveThemeBtn" class="sc-btn sc-btn-secondary">Save</button>
+            </div>
+          </div>
+
+          <!-- Saved Themes -->
+          <div class="section">
+            <h3 class="section-title">
+              <span>Saved Themes</span>
+              <span class="section-count" id="savedThemeCount">0</span>
+            </h3>
+            <div class="saved-themes-list" id="savedThemesList">
+              <div class="empty-state-small">No saved themes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Selected Element Panel ─────────────────────────────── -->
+    <div id="elementPanel" class="element-panel hidden">
+      <div class="element-panel-header">
+        <h3 class="element-panel-title">
+          <span id="selectedElementTag">—</span>
+          <span id="selectedElementId" class="element-id"></span>
+        </h3>
+        <button id="closeElementPanel" class="sc-btn sc-btn-ghost sc-btn-icon sc-btn-sm">✕</button>
+      </div>
+      <div class="element-panel-body" id="elementPanelBody">
+        <!-- Filled dynamically with editable properties -->
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
