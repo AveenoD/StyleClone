@@ -1,6 +1,6 @@
 # StyleClone
 
-![StyleClone](icons/icon128.png)
+<img src="icons/icon128.png" alt="StyleClone" width="100" />
 
 **StyleClone** is a powerful Chrome Extension that allows you to capture, inspect, modify, and export any website's complete visual theme. From colors and fonts to layout and spacing, StyleClone provides an intuitive interface to extract and manipulate web styles seamlessly.
 
