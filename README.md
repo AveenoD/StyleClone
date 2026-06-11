@@ -1,44 +1,72 @@
-StyleClone
-StyleClone is a powerful browser extension designed for developers, designers, and web enthusiasts. It allows you to extract and analyze the design and structural DNA of any website with a single click.
+# StyleClone
 
-Features
-Structural Extraction: Easily capture the HTML structure of any web page.
+![StyleClone](icons/icon128.png)
 
-Style Analysis: Extract CSS data, including colors, fonts, and layout styles.
+**StyleClone** is a powerful Chrome Extension that allows you to capture, inspect, modify, and export any website's complete visual theme. From colors and fonts to layout and spacing, StyleClone provides an intuitive interface to extract and manipulate web styles seamlessly.
 
-Visual Capture: Take high-quality, full-page screenshots to document the UI.
+## ✨ Features
 
-Organized Workflow: Manage all your captured data directly through a convenient sidepanel interface.
+- 🔍 **Inspect Mode**: Hover over any element on a webpage to instantly view its computed styles, colors, and typography.
+- 📸 **Capture Page Theme**: Extract the entire theme of a page with a single click, including global colors, font families, and CSS variables.
+- 🎨 **Theme Editor (Side Panel)**: A built-in editor that opens in your browser's side panel, allowing you to preview, modify, and tweak the extracted styles in real-time.
+- 📊 **Quick Stats**: Get a quick overview of the total number of colors, fonts, and CSS variables used on the current page directly from the extension popup.
+- ⌨️ **Keyboard Shortcuts**: Built-in hotkeys for a fast, frictionless workflow.
 
-Developer-Friendly: Designed to streamline the process of inspecting and cloning design elements for learning or development purposes.
+## 🚀 Installation
 
-Project Structure
-/icons – Extension assets and branding.
+Currently, StyleClone is available to be loaded as an unpacked extension for development and manual use.
 
-/popup – UI and logic for the extension's main popup menu.
+1. Clone or download this repository to your local machine.
+2. Open Google Chrome and navigate to the Extensions page: `chrome://extensions/`.
+3. Enable **Developer mode** using the toggle switch in the top right corner.
+4. Click on the **Load unpacked** button in the top left.
+5. Select the `styleclone` directory (the folder containing the `manifest.json` file).
+6. The extension is now installed and ready to use! Pin it to your toolbar for easy access.
 
-/sidepanel – The interface for viewing and managing extracted data.
+## 💡 Usage
 
-/styles – CSS files used for the extension's UI components.
+### General Workflow
+1. Click the StyleClone icon in your Chrome toolbar to open the popup.
+2. Click **Inspect Mode** to start selecting elements on the page, or click **Capture Page Theme** to extract the entire page's theme.
+3. Open the **Theme Editor** to review the extracted colors, fonts, and variables in the side panel.
 
-/utils – Helper scripts for data parsing and screenshot capturing.
+### Keyboard Shortcuts
+You can use the following default shortcuts for quick actions:
+- **Toggle Inspect Mode**: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> (Mac: <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>)
+- **Capture Full Page Theme**: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> (Mac: <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>)
 
-background.js – Handles background processes and extension events.
+*(Note: Shortcuts can be modified in Chrome's extension keyboard shortcuts menu at `chrome://extensions/shortcuts`)*
 
-content.js – Injects into web pages to extract HTML, CSS, and styling information.
+## 📂 Project Structure
 
-manifest.json – The core configuration file for the extension.
+```
+styleclone/
+├── manifest.json       # Extension configuration and metadata
+├── background.js       # Service worker for background processes
+├── content.js          # Injected script to interact with web pages
+├── popup/              # Extension popup interface (HTML/CSS/JS)
+├── sidepanel/          # Theme Editor side panel interface
+├── styles/             # Shared CSS styles
+├── utils/              # Helper functions and utilities
+└── icons/              # Extension icons in various sizes
+```
 
-Installation
-Clone or Download this repository to your local machine.
+## 🔒 Permissions
 
-Open your browser and navigate to the Extensions page (e.g., chrome://extensions/ in Chrome).
+StyleClone requires the following permissions to function correctly:
+- `activeTab`: To inspect and capture styles from the currently active tab.
+- `scripting`: To inject the element inspector into the webpage.
+- `storage`: To save your captured themes and editor preferences.
+- `sidePanel`: To display the Theme Editor alongside your browser window.
+- `<all_urls>` (Host Permission): To allow the extension to work on any webpage you visit.
 
-Enable Developer mode using the toggle in the top right corner.
+## 🛠️ Development
 
-Click Load unpacked and select the folder where you saved the repository.
+To modify or contribute to the extension:
+1. Make your changes to the codebase.
+2. Go to `chrome://extensions/`.
+3. Find StyleClone and click the refresh icon (🔄) to reload your changes.
 
-StyleClone is now active! Click the extension icon in your browser toolbar to start inspecting websites.
+## 📝 License
 
-Contributing
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
+[MIT License](LICENSE) (or whichever license you choose to apply).
